@@ -1,0 +1,6 @@
+# Local secrets — never commit (keys live outside this repo, listed defensively)
+hidden/
+*.key
+mnemonic*.txt
+.gnokey-pass
+keybase/
