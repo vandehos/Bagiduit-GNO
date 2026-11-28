@@ -1,4 +1,4 @@
-package bagiduit
+package bagiduit2
 
 import (
 	"chain"
@@ -49,7 +49,7 @@ var testAddrList = []string{
 func taddr(i int) address { return address(testAddrList[i]) }
 
 func pkgAddr() address {
-	return chain.PackageAddress("gno.land/r/g1tmm4ttljqs2s2a2c5wlpnr54kjuswk4xlvswqt/bagiduit")
+	return chain.PackageAddress("gno.land/r/g1tmm4ttljqs2s2a2c5wlpnr54kjuswk4xlvswqt/bagiduit2")
 }
 
 func balance(a address) int64 {

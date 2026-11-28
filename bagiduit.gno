@@ -12,7 +12,7 @@
 // The realm holds campaign escrow at its own package address and never
 // holds split payments (pass-through). All state transitions that move
 // coins update bookkeeping before sending (checks-effects-interactions).
-package bagiduit
+package bagiduit2
 
 import (
 	"chain"
