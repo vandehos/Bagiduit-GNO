@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BagiDuit — Split Payment Links &amp; Campaign Escrow on Gno.land</title>
+<meta name="description" content="One payment link, many recipients: ugnot payments that split themselves — instantly, on-chain, inside a Gno.land realm. Live on the Onyx testnet.">
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c2330; --border:#2d333b;
+    --text:#e6edf3; --muted:#9aa7b4; --accent:#d3f34a; --accent-dim:#a8c92e;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.6}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px 64px}
+  header.hero{padding:72px 0 40px;text-align:left}
+  .badge{display:inline-block;border:1px solid var(--accent-dim);color:var(--accent);
+    border-radius:999px;padding:2px 12px;font-size:13px;letter-spacing:.04em;margin-bottom:18px}
+  h1{font-size:40px;line-height:1.15;margin:0 0 14px}
+  h1 .accent{color:var(--accent)}
+  .tagline{font-size:19px;color:var(--muted);margin:0 0 28px;max-width:720px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-block;padding:10px 18px;border-radius:8px;font-weight:600;
+    border:1px solid var(--accent-dim);color:#0d1117;background:var(--accent)}
+  .btn:hover{text-decoration:none;opacity:.92}
+  .btn.ghost{background:transparent;color:var(--accent)}
+  section{margin-top:48px}
+  h2{font-size:26px;margin:0 0 14px;border-bottom:1px solid var(--border);padding-bottom:8px}
+  h3{font-size:19px;margin:24px 0 8px}
+  p{margin:0 0 14px}
+  .muted{color:var(--muted)}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:700px){.cards{grid-template-columns:1fr} h1{font-size:31px}}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:20px}
+  .card h3{margin-top:0}
+  table{width:100%;border-collapse:collapse;background:var(--panel);
+    border:1px solid var(--border);border-radius:10px;overflow:hidden;font-size:15px}
+  th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--border)}
+  th{background:var(--panel2);font-weight:600}
+  tr:last-child td{border-bottom:none}
+  td.num,th.num{text-align:right;font-family:var(--mono);white-space:nowrap}
+  code{font-family:var(--mono);font-size:.92em;background:var(--panel2);
+    padding:1px 6px;border-radius:5px;word-break:break-all}
+  .shot{background:var(--panel);border:1px solid var(--border);border-radius:10px;
+    padding:14px;margin:0 0 18px}
+  .shot img{width:100%;height:auto;display:block;border-radius:6px}
+  .shot figcaption{color:var(--muted);font-size:14px;margin-top:10px}
+  ul{margin:0 0 14px;padding-left:22px}
+  li{margin-bottom:6px}
+  .links-list{list-style:none;padding-left:0}
+  .links-list li{background:var(--panel);border:1px solid var(--border);
+    border-radius:8px;padding:12px 16px;margin-bottom:10px}
+  footer{margin-top:64px;border-top:1px solid var(--border);padding-top:20px;
+    color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="badge">Gnome Tavern Hackathon · Gno.land · Live on Onyx testnet (onyx-1)</span>
+    <h1>BagiDuit — Split Payment Links &amp; <span class="accent">Campaign Escrow</span> on Gno.land</h1>
+    <p class="tagline">One payment link, many recipients: ugnot payments that split themselves — instantly, on-chain, inside a Gno.land realm.</p>
+    <div class="cta">
+      <a class="btn" href="https://onyx.testnets.gno.land/r/g1tmm4ttljqs2s2a2c5wlpnr54kjuswk4xlvswqt/bagiduit2">Open the live realm on gnoweb</a>
+      <a class="btn ghost" href="https://github.com/vandehos/Bagiduit-GNO">GitHub repo</a>
+      <a class="btn ghost" href="https://github.com/vandehos/Bagiduit-GNO/blob/main/bagiduit-gno-demo.mp4">Watch the demo video (2:46)</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>What it does</h2>
+    <p><strong>The problem.</strong> Small merchants, food stalls (warung), and community groups split incoming money by hand — one person receives everything, then calculates and forwards each share manually. It is slow, error-prone, and leaves no public record anyone can verify.</p>
+    <p><strong>The solution.</strong> BagiDuit lets anyone create a <em>split</em>: a set of recipients with percentage shares (in basis points, summing to exactly 10000). When the split is paid once, the funds are distributed to every recipient inside the same transaction — no middleman holding the money, no manual forwarding, and a permanent public record.</p>
+    <p>BagiDuit also offers <em>campaigns</em>: group fundraising with a target and a block-height deadline. Contributions are held in escrow by the realm; once the target is reached, anyone can finalize and the total is paid out pro-rata. If the deadline passes below target, every contributor withdraws their own contribution back in full.</p>
+    <div class="cards">
+      <div class="card">
+        <h3>Instant splits</h3>
+        <p class="muted">Create a split of recipients + shares, share the link, and a single payment settles to everyone at once. Splits are pure pass-through: the realm's balance returns to zero after each payment, with rounding dust going to the first recipient so totals are always exact.</p>
+      </div>
+      <div class="card">
+        <h3>Campaign escrow</h3>
+        <p class="muted">Set a target and a deadline. Contributions sit in escrow at the realm's own package address — no organizer custody. Reach the target and anyone can finalize for a pro-rata payout; miss it and contributors pull their own funds back in full.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>How it works</h2>
+    <ul>
+      <li><strong>A realm, not a website.</strong> BagiDuit is a single-file Gno realm deployed on Gno.land — the program itself lives on-chain and holds its own funds at its package address. There is no backend and no admin.</li>
+      <li><strong>Native coins only.</strong> Incoming coins attached to a call are read by the realm via <code>OriginSend</code>, and every payout is sent by the realm itself (<code>banker</code> RealmSend). Native ugnot only, zero external dependencies.</li>
+      <li><strong>Public by default.</strong> The realm's <code>Render</code> output is its public face: the split and campaign index and detail pages are readable by anyone on gnoweb, no wallet needed.</li>
+      <li><strong>Tested.</strong> Written in Gno (Gno.land SDK v1.8.0) from scratch for this hackathon. The full behavior is covered by a <code>gno test</code> suite — 8/8 test groups passing: split validation, exact pro-rata math including odd-amount dust conservation, pay-without-coins rejection, campaign finalize, exact pull-pattern refunds, deadline/target guards, and Render output. Open source under MIT.</li>
+    </ul>
+    <p class="muted">Realm: <code>gno.land/r/g1tmm4ttljqs2s2a2c5wlpnr54kjuswk4xlvswqt/bagiduit2</code><br>
+    Realm package (escrow) address: <code>g15laf9vxhyrefw2gx62h853tykl4ktsmzz020ms</code><br>
+    Deploy (addpkg) tx: <code>7be2e057541168d7425dcacd29d585af07ae7bfb1e8b01abb3ae4f2ff7bbf5c3</code></p>
+  </section>
+
+  <section>
+    <h2>Verified demo numbers</h2>
+    <p class="muted">Run end-to-end on the live realm and reconciled against on-chain bank balances and the realm's Render output — not just transaction success flags.</p>
+
+    <h3>Demo split — “Warung Berkah” (70 / 20 / 10)</h3>
+    <table>
+      <tr><th>Flow</th><th class="num">ugnot</th></tr>
+      <tr><td>One payment into Split 0</td><td class="num">5,000,001</td></tr>
+      <tr><td>→ Recipient 1 (70% + 1 ugnot rounding dust)</td><td class="num">3,500,001</td></tr>
+      <tr><td>→ Recipient 2 (20%)</td><td class="num">1,000,000</td></tr>
+      <tr><td>→ Recipient 3 (10%)</td><td class="num">500,000</td></tr>
+      <tr><td>Realm balance afterwards (pass-through)</td><td class="num">0</td></tr>
+    </table>
+
+    <h3>Demo campaign — “Galang Dana Mesin Kopi” (target 10 GNOT)</h3>
+    <table>
+      <tr><th>Flow</th><th class="num">ugnot</th></tr>
+      <tr><td>Contribution 1</td><td class="num">6,000,000</td></tr>
+      <tr><td>Contribution 2</td><td class="num">4,000,000</td></tr>
+      <tr><td>Held in realm escrow before finalize</td><td class="num">10,000,000</td></tr>
+      <tr><td>→ Finalize payout, Recipient 1 (70%)</td><td class="num">7,000,000</td></tr>
+      <tr><td>→ Finalize payout, Recipient 2 (20%)</td><td class="num">2,000,000</td></tr>
+      <tr><td>→ Finalize payout, Recipient 3 (10%)</td><td class="num">1,000,000</td></tr>
+      <tr><td>On-chain status</td><td class="num">finalized</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>The live realm (screenshots from gnoweb)</h2>
+    <figure class="shot">
+      <img src="assets/gnoweb-index.png" alt="BagiDuit realm index page on gnoweb, listing Split 0 and Campaign 0">
+      <figcaption>Realm index on gnoweb — Split 0 (received 5,000,001 ugnot, 1 payment) and Campaign 0 (10,000,000 / 10,000,000, finalized). <a href="https://onyx.testnets.gno.land/r/g1tmm4ttljqs2s2a2c5wlpnr54kjuswk4xlvswqt/bagiduit2">Open it live →</a></figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="assets/gnoweb-split.png" alt="BagiDuit demo split page on gnoweb: Warung Berkah, total received 5,000,001 ugnot">
+      <figcaption>Split 0 — “Warung Berkah”, 70/20/10, total received 5,000,001 ugnot. <a href="https://onyx.testnets.gno.land/r/g1tmm4ttljqs2s2a2c5wlpnr54kjuswk4xlvswqt/bagiduit2:split/0">Open it live →</a></figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="assets/gnoweb-campaign.png" alt="BagiDuit demo campaign page on gnoweb: Galang Dana Mesin Kopi, collected 10,000,000 of 10,000,000 ugnot, finalized">
+      <figcaption>Campaign 0 — “Galang Dana Mesin Kopi”, collected 10,000,000 / 10,000,000 ugnot from 2 contributors, status finalized. <a href="https://onyx.testnets.gno.land/r/g1tmm4ttljqs2s2a2c5wlpnr54kjuswk4xlvswqt/bagiduit2:campaign/0">Open it live →</a></figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Links &amp; proof</h2>
+    <ul class="links-list">
+      <li><strong>Live realm (gnoweb):</strong> <a href="https://onyx.testnets.gno.land/r/g1tmm4ttljqs2s2a2c5wlpnr54kjuswk4xlvswqt/bagiduit2">onyx.testnets.gno.land/r/…/bagiduit2</a></li>
+      <li><strong>Demo split:</strong> <a href="https://onyx.testnets.gno.land/r/g1tmm4ttljqs2s2a2c5wlpnr54kjuswk4xlvswqt/bagiduit2:split/0">…/bagiduit2:split/0</a></li>
+      <li><strong>Demo campaign:</strong> <a href="https://onyx.testnets.gno.land/r/g1tmm4ttljqs2s2a2c5wlpnr54kjuswk4xlvswqt/bagiduit2:campaign/0">…/bagiduit2:campaign/0</a></li>
+      <li><strong>GitHub repo:</strong> <a href="https://github.com/vandehos/Bagiduit-GNO">github.com/vandehos/Bagiduit-GNO</a></li>
+      <li><strong>Demo video:</strong> <a href="https://github.com/vandehos/Bagiduit-GNO/blob/main/bagiduit-gno-demo.mp4">bagiduit-gno-demo.mp4</a> (2:46, recorded from the live gnoweb pages)</li>
+    </ul>
+    <p class="muted">Demo transactions on the canonical realm — CreateSplit <code>d3a7423e…03e596963</code> · Pay <code>3cb3603f…eec5a5661</code> · CreateCampaign <code>6a1cd56c…7123b87de</code> · Contribute 6 GNOT <code>ee38195e…eb9e955</code> · Contribute 4 GNOT <code>89bd193c…259d7bdf9</code> · Finalize <code>c460c482…5445d87</code>. Full hashes are in the repo README and the submission record.</p>
+  </section>
+
+  <section>
+    <h2>What's next</h2>
+    <p>BagiDuit is a full Gno rewrite of our earlier BagiDuit builds (EVM), and we intend to keep building it after the hackathon: a friendlier payment-link flow on top of the realm (gnoweb Actions already expose the calls), campaign pages for community fundraising, and a mainnet deployment path as Gno.land matures — the use case we care about is everyday revenue sharing for small merchants and communities in Southeast Asia, settled in one payment and verifiable by anyone.</p>
+  </section>
+
+  <footer>
+    BagiDuit — a Gnome Tavern Hackathon (Gno.land) project by a solo builder from Indonesia. Live on the Onyx testnet; all amounts are testnet ugnot. Open source under MIT.
+  </footer>
+
+</div>
+</body>
+</html>
